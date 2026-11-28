@@ -211,7 +211,7 @@ public class KlteRIL extends RIL {
         int lteRsrq = p.readInt();
         int lteRssnr = p.readInt();
         int lteCqi = p.readInt();
-        int tdScdmaRscp = p.readInt();
+        p.readInt(); // Samsung TD-SCDMA field has no AOSP KitKat counterpart.
         // constructor sets default true, makeSignalStrengthFromRilParcel does not set it
         boolean isGsm = true;
 
@@ -231,11 +231,11 @@ public class KlteRIL extends RIL {
                     " evdoEcio: " + evdoEcio + " evdoSnr:" + evdoSnr +
                     " lteSignalStrength:" + lteSignalStrength + " lteRsrp:" + lteRsrp +
                     " lteRsrq:" + lteRsrq + " lteRssnr:" + lteRssnr + " lteCqi:" + lteCqi +
-                    " tdScdmaRscp:" + tdScdmaRscp + " isGsm:" + (isGsm ? "true" : "false"));
+                    " isGsm:" + (isGsm ? "true" : "false"));
 
         return new SignalStrength(gsmSignalStrength, gsmBitErrorRate, cdmaDbm, cdmaEcio, evdoDbm,
                 evdoEcio, evdoSnr, lteSignalStrength, lteRsrp, lteRsrq, lteRssnr, lteCqi,
-                tdScdmaRscp, isGsm);
+                isGsm);
     }
 
     private void
